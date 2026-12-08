@@ -69,9 +69,23 @@
 
     <section class="bench-intro" aria-labelledby="bench-title">
       <h1 id="bench-title">Controller tools</h1>
-      <p class="bench-lede">Connect a supported controller to test inputs, check stick range, and calibrate replacement sticks.</p>
+      <p class="bench-lede">Test Xbox, Nintendo Switch, PlayStation, and other controllers your browser recognizes.</p>
     </section>
 
+    <details id="gamepad-tester" class="card p-3 mb-3">
+      <summary class="fw-semibold">Gamepad tester</summary>
+      <p class="mt-3 mb-2">Connect over USB or Bluetooth, then press any controller button.</p>
+      <p id="gamepad-status" role="status" class="text-muted mb-2"></p>
+      <div id="gamepad-readings" hidden>
+        <label for="gamepad-device" class="form-label">Controller</label>
+        <select id="gamepad-device" class="form-select mb-2"></select>
+        <p id="gamepad-mapping" class="small text-muted"></p>
+        <div id="gamepad-inputs"></div>
+      </div>
+    </details>
+    <script src="assets/gamepad-tester.js" defer></script>
+
+    <h2 class="h5 px-2">PlayStation tools</h2>
     <!-- Unsupported Browser Warning -->
     <div id="missinghid" style="bottom: 80px; left: 0; right: 0; z-index: 1030; padding: 12px 20px; display: none;">
       <div class="container">

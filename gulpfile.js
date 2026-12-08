@@ -50,6 +50,7 @@ const paths = {
       'web-app-manifest-512x512.png',
       'site.webmanifest',
       'assets/donate.png',
+      'assets/gamepad-tester.js',
       'images/*.*',
       'fa.min.css'
     ],
