@@ -1,5 +1,8 @@
 'use strict';
 
+const connectButton = document.getElementById('gamepad-connect');
+const disconnectButton = document.getElementById('gamepad-disconnect');
+const playStationButton = document.getElementById('btnconnect');
 const tester = document.getElementById('gamepad-tester');
 const statusText = document.getElementById('gamepad-status');
 const readings = document.getElementById('gamepad-readings');
@@ -75,7 +78,8 @@ function render() {
 
   const pad = gamepads.find(pad => String(pad.index) === deviceSelect.value);
   readings.hidden = !pad;
-  statusText.textContent = pad ? '' : 'Waiting for a controller.';
+  const message = pad ? '' : 'Connect by USB or Bluetooth, then press any controller button.';
+  if (statusText.textContent !== message) statusText.textContent = message;
   if (!pad) return;
 
   const standard = pad.mapping === 'standard';
@@ -106,12 +110,22 @@ function update() {
   frame = requestAnimationFrame(update);
 }
 
-tester.addEventListener('toggle', () => {
+function closeTester() {
   cancelAnimationFrame(frame);
-  if (!tester.open) return;
+  tester.hidden = true;
+  connectButton.hidden = false;
+}
+
+connectButton.addEventListener('click', () => {
+  connectButton.hidden = true;
+  tester.hidden = false;
+  playStationButton.hidden = !navigator.hid;
   if (typeof navigator.getGamepads !== 'function') {
     statusText.textContent = 'This browser does not support gamepad testing.';
     return;
   }
   update();
 });
+
+disconnectButton.addEventListener('click', closeTester);
+document.addEventListener('padbench:playstation-connected', closeTester);

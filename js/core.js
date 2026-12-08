@@ -136,12 +136,7 @@ function gboot() {
     initializeApp();
   }
 
-  if (!("hid" in navigator)) {
-    $("#offlinebar").hide();
-    $("#onlinebar").hide();
-    $("#missinghid").show();
-    return;
-  }
+  if (!("hid" in navigator)) return;
 
   $("#offlinebar").show();
   $("#aboutdrift").show();
@@ -284,6 +279,7 @@ async function continue_connection({data, device}) {
     $("#devname").text(deviceName + " (" + dec2hex(device.vendorId) + ":" + dec2hex(device.productId) + ")");
 
     $("#offlinebar").hide();
+    document.dispatchEvent(new Event("padbench:playstation-connected"));
     $("#onlinebar").show();
     $("#mainmenu").show();
     $("#resetBtn").show();
